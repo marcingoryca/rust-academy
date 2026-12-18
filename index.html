@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FERRO — akademia Rusta</title>
+  <meta name="description" content="Naucz się Rusta od podstaw do poziomu ninja: instalacja, IDE, kompilator, cargo, własność, struktury, kolekcje, generyki, traity, inteligentne wskaźniki, współbieżność, async, makra, unsafe i wydajność. Kurs po polsku i angielsku.">
+  <meta name="theme-color" content="#fbf7f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Cpath d='M22 46V18h13a8 8 0 0 1 0 16H22m10 0 9 12' fill='none' stroke='%23fff7ed' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark logo-mark--ferro" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>FERRO<small data-pl="akademia Rusta" data-en="Rust academy">akademia Rusta</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki" data-pl="Ścieżki" data-en="Paths">Ścieżki</a>
+        <a href="#program" data-pl="Program" data-en="Program">Program</a>
+        <a href="#kompendium" data-pl="Kompendium" data-en="Reference">Kompendium</a>
+        <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button type="button" data-action="set-lang" data-lang="pl" class="is-active">PL</button>
+          <button type="button" data-action="set-lang" data-lang="en">EN</button>
+        </div>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">
+          <span data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</span>
+          <span data-icon="arrowRight"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <header class="hero hero--ferro">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span data-pl="Akademia Rusta · PL / EN" data-en="Rust academy · PL / EN">Akademia Rusta · PL / EN</span>
+        </div>
+        <h1 class="i18n-pl">Od pierwszego <code>cargo new</code> do <em>poziomu ninja.</em></h1>
+        <h1 class="i18n-en">From the first <code>cargo new</code> to <em>ninja level.</em></h1>
+        <p class="i18n-pl">Rust od absolutnych podstaw: jaki kompilator i IDE wybrać, jak zainstalować toolchain, jak działają własność i pożyczanie, a potem generyki, traity, współbieżność, async, makra i wydajność. Zero kopiowania bez zrozumienia — kod uruchamiasz we własnym edytorze.</p>
+        <p class="i18n-en">Rust from absolute zero: which compiler and IDE to choose, how to install the toolchain, how ownership and borrowing work, then generics, traits, concurrency, async, macros and performance. No copy-paste without understanding — you run the code in your own editor.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">
+            <span data-pl="Zacznij za darmo" data-en="Start for free">Zacznij za darmo</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+          <a href="#program" class="btn btn--ghost" data-pl="Zobacz program" data-en="See the program">Zobacz program</a>
+        </div>
+        <div class="hero-badges">
+          <span>rustup</span>
+          <span>cargo</span>
+          <span>rust-analyzer</span>
+          <span>clippy</span>
+          <span>ownership</span>
+          <span>async</span>
+          <span>unsafe</span>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statCourses">10</strong><span data-pl="kursów" data-en="courses">kursów</span></div>
+          <div><strong id="statLessons">40</strong><span data-pl="lekcji" data-en="lessons">lekcji</span></div>
+          <div><strong id="statPaths">2</strong><span data-pl="ścieżki" data-en="paths">ścieżki</span></div>
+          <div><strong id="statRef">52</strong><span data-pl="pozycji w kompendium" data-en="reference entries">pozycji w kompendium</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art hero-art--ferro" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffaf5"/>
+                <stop offset="0.6" stop-color="#f8f1ea"/>
+                <stop offset="1" stop-color="#f1e8df"/>
+              </linearGradient>
+              <linearGradient id="fHeap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fdba74"/>
+                <stop offset="1" stop-color="#ea580c"/>
+              </linearGradient>
+              <radialGradient id="fGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f97316" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="fTeal" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0d9488" stop-opacity="0.18"/>
+                <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="fBlur"><feGaussianBlur stdDeviation="16"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#fSky)"/>
+            <circle cx="530" cy="250" r="250" fill="url(#fGlow)"/>
+            <circle cx="160" cy="420" r="210" fill="url(#fTeal)"/>
+
+            <g stroke="#e2d5c8" stroke-width="1" opacity="0.8">
+              <path d="M0 120 H720 M0 250 H720 M0 390 H720 M0 470 H720"/>
+              <path d="M120 0 V520 M360 0 V520 M600 0 V520"/>
+            </g>
+
+            <!-- edytor -->
+            <g>
+              <rect x="58" y="52" width="604" height="178" rx="14" fill="#1c1917"/>
+              <rect x="58" y="52" width="604" height="34" rx="14" fill="#292524"/>
+              <rect x="58" y="72" width="604" height="14" fill="#292524"/>
+              <circle cx="80" cy="69" r="4.5" fill="#f87171"/>
+              <circle cx="96" cy="69" r="4.5" fill="#fbbf24"/>
+              <circle cx="112" cy="69" r="4.5" fill="#34d399"/>
+              <text x="140" y="73" font-family="JetBrains Mono, monospace" font-size="10" fill="#a8a29e">src/main.rs</text>
+              <g font-family="JetBrains Mono, monospace" font-size="14">
+                <text x="86" y="118" fill="#f5f5f4"><tspan fill="#fdba74">fn</tspan> <tspan fill="#fde68a">main</tspan>() {</text>
+                <text x="106" y="142" fill="#f5f5f4"><tspan fill="#fdba74">let</tspan> s1 = String::<tspan fill="#5eead4">from</tspan>(<tspan fill="#a7f3d0">"ferris"</tspan>);</text>
+                <text x="106" y="166" fill="#f5f5f4"><tspan fill="#fdba74">let</tspan> s2 = s1; <tspan fill="#78716c">// move</tspan></text>
+                <text x="106" y="190" fill="#f5f5f4">println!(<tspan fill="#a7f3d0">"{s2}"</tspan>);</text>
+                <text x="86" y="214" fill="#f5f5f4">}</text>
+              </g>
+              <rect x="560" y="100" width="80" height="22" rx="11" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.4)"/>
+              <circle cx="574" cy="111" r="3" fill="#34d399"/>
+              <text x="584" y="115" font-family="JetBrains Mono, monospace" font-size="9" fill="#6ee7b7">cargo ok</text>
+            </g>
+
+            <!-- stos -->
+            <g>
+              <rect x="72" y="280" width="236" height="150" rx="12" fill="rgba(255,255,255,.82)" stroke="#e0d3c5"/>
+              <text x="90" y="304" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a7f75" letter-spacing="1.5">STACK · RAM</text>
+              <rect x="90" y="318" width="200" height="44" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+              <text x="104" y="338" font-family="JetBrains Mono, monospace" font-size="12" fill="#9a3412">s2</text>
+              <text x="104" y="353" font-family="JetBrains Mono, monospace" font-size="9" fill="#b45309">ptr · len 6 · cap 6</text>
+              <rect x="90" y="370" width="200" height="40" rx="8" fill="rgba(255,255,255,.6)" stroke="#e7dcd1" stroke-dasharray="4 4"/>
+              <text x="104" y="395" font-family="JetBrains Mono, monospace" font-size="11" fill="#b8aca1">s1  ·  moved ✕</text>
+            </g>
+
+            <!-- strzalka -->
+            <g stroke="#ea580c" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <path d="M308 340 H396"/>
+              <path d="m388 334 8 6-8 6"/>
+            </g>
+            <text x="322" y="330" font-family="JetBrains Mono, monospace" font-size="9" fill="#9a3412">owner</text>
+
+            <!-- sterta -->
+            <g>
+              <rect x="400" y="280" width="250" height="150" rx="12" fill="rgba(255,255,255,.82)" stroke="#e0d3c5"/>
+              <text x="418" y="304" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a7f75" letter-spacing="1.5">HEAP</text>
+              <rect x="418" y="322" width="214" height="72" rx="10" fill="url(#fHeap)"/>
+              <text x="436" y="358" font-family="JetBrains Mono, monospace" font-size="16" fill="#fff7ed" font-weight="500">"ferris"</text>
+              <text x="436" y="379" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,247,237,.8)">6 bytes · UTF-8</text>
+              <text x="418" y="414" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a7f75">freed once, when s2 goes out of scope</text>
+            </g>
+
+            <text x="72" y="466" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8a7f75">✦ ownership: one owner at a time, no garbage collector, no double free</text>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">ferris · src/main.rs</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="code"></span>
+            <span data-icon="layers"></span>
+            <span class="is-active" data-icon="chip"></span>
+            <span data-icon="zap"></span>
+            <span data-icon="target"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Borrow checker</span><i>FERRO</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fdba74,#ea580c)"></span><span class="name">s2: owner of "ferris"</span><span class="mode">valid</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#5eead4,#0d9488)"></span><span class="name">&amp;s2 · shared borrow</span><span class="mode">× 2 ok</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fca5a5,#dc2626)"></span><span class="name">&amp;mut s2 while borrowed</span><span class="mode">E0502</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fde68a,#f59e0b)"></span><span class="name">Result&lt;T, E&gt; with ?</span><span class="mode">propagate</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#c7d2fe,#4f46e5)"></span><span class="name">cargo clippy -- -D warnings</span><span class="mode">clean</span></div>
+            <footer><span data-pl="5 reguł" data-en="5 rules">5 reguł</span><span>0 unsafe</span></footer>
+          </div>
+        </div>
+        <div class="art-note">
+          <span class="dot"></span>
+          <span class="i18n-pl"><strong>40 lekcji</strong> · od instalacji do poziomu ninja</span>
+          <span class="i18n-en"><strong>40 lessons</strong> · from installation to ninja level</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>Rust</b> · rustup · rustc · cargo · rust-analyzer · clippy · rustfmt · ownership · move · borrowing · lifetimes · structs · enums · match · Option · Result · Vec · HashMap · iterators · closures · generics · traits · Box · Rc · RefCell · Arc · Mutex · threads · async/await · Tokio · macros · unsafe · FFI · WASM ·</span>
+      <span><b>Rust</b> · rustup · rustc · cargo · rust-analyzer · clippy · rustfmt · ownership · move · borrowing · lifetimes · structs · enums · match · Option · Result · Vec · HashMap · iterators · closures · generics · traits · Box · Rc · RefCell · Arc · Mutex · threads · async/await · Tokio · macros · unsafe · FFI · WASM ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Dwie ścieżki" data-en="Two paths">Dwie ścieżki</div>
+          <h2 class="i18n-pl">Jeden język. Dwie <em>drogi.</em></h2>
+          <h2 class="i18n-en">One language. Two <em>routes.</em></h2>
+        </div>
+        <p class="i18n-pl">Fundamenty prowadzą od instalacji narzędzi przez własność i struktury po kolekcje. Poziom ninja zaczyna się tam, gdzie liczą się generyki, traity, współbieżność, async i wydajność.</p>
+        <p class="i18n-en">Foundations take you from toolchain setup through ownership and structs to collections. Ninja level starts where generics, traits, concurrency, async and performance matter.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Program" data-en="Program">Program</div>
+          <h2 class="i18n-pl">Dziesięć kursów. <em>Zero lania wody.</em></h2>
+          <h2 class="i18n-en">Ten courses. <em>No filler.</em></h2>
+        </div>
+        <p class="i18n-pl">Każda lekcja to konkretna umiejętność, reguła języka i fragment kodu do uruchomienia u siebie. Platforma nie kompiluje kodu — daje teorię, ćwiczenia, kompendium i notatki, a praktykę zostawia Twojemu <code>cargo</code>.</p>
+        <p class="i18n-en">Every lesson is one concrete skill, a language rule and a snippet to run locally. The platform does not compile code — it gives theory, exercises, a reference and notes, and leaves practice to your own <code>cargo</code>.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="kompendium" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px" data-pl="Kompendium" data-en="Reference">Kompendium</div>
+          <h2 class="i18n-pl">Pod ręką: typy, komendy i <em>błędy kompilatora.</em></h2>
+          <h2 class="i18n-en">At hand: types, commands and <em>compiler errors.</em></h2>
+        </div>
+        <p class="i18n-pl">Sygnatura, opis, pułapki i krótki przykład: od <code>cargo new</code> i <code>Result</code> po <code>E0382</code> i <code>#[derive]</code>. Wyszukiwarka obejmuje też kursy i lekcje.</p>
+        <p class="i18n-en">Signature, description, pitfalls and a short example: from <code>cargo new</code> and <code>Result</code> to <code>E0382</code> and <code>#[derive]</code>. Search also covers courses and lessons.</p>
+      </div>
+      <div class="api-teaser" id="refTeaser"></div>
+      <div style="margin-top:26px">
+        <a href="platform.html#/reference" class="btn btn--ghost">
+          <span data-pl="Otwórz kompendium Rusta" data-en="Open the Rust reference">Otwórz kompendium Rusta</span>
+          <span data-icon="arrowRight"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow" data-pl="Metoda" data-en="Method">Metoda</div>
+          <h2 class="i18n-pl">Uczysz się <em>u siebie,</em> nie w piaskownicy.</h2>
+          <h2 class="i18n-en">You learn <em>locally,</em> not in a sandbox.</h2>
+          <p class="i18n-pl">Platforma jest świadomie teoretyczna: nie ma tu kompilatora, konsoli ani automatycznych testów. Zamiast tego dostajesz zwięzłą teorię, poprawny kod i zadanie, które wykonujesz we własnym edytorze i terminalu. Tak zapamiętasz najwięcej.</p>
+          <p class="i18n-en">The platform is deliberately theoretical: no compiler, no console and no automated tests here. Instead you get concise theory, correct code and a task to perform in your own editor and terminal. That is what sticks.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div>
+                <h3 data-pl="Czytasz zwięźle" data-en="Read concisely">Czytasz zwięźle</h3>
+                <p class="i18n-pl">Jedna umiejętność, jedna reguła, jeden fragment Rusta. Bez przepisywania dokumentacji i bez ozdobników.</p>
+                <p class="i18n-en">One skill, one rule, one Rust snippet. No restating the docs and no decoration.</p>
+              </div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div>
+                <h3 data-pl="Uruchamiasz u siebie" data-en="Run it yourself">Uruchamiasz u siebie</h3>
+                <p class="i18n-pl">Kod przenosisz do własnego projektu cargo, sprawdzasz przez <code>cargo check</code>, uruchamiasz przez <code>cargo run</code> i czytasz komunikaty kompilatora.</p>
+                <p class="i18n-en">Move the code into your own cargo project, check it with <code>cargo check</code>, run it with <code>cargo run</code> and read the compiler messages.</p>
+              </div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div>
+                <h3 data-pl="Wracasz po ściągawkę" data-en="Return to the cheat sheet">Wracasz po ściągawkę</h3>
+                <p class="i18n-pl">Postęp, notatki i odznaki zapisują się lokalnie. Kompendium, ściągawka i kody błędów są zawsze pod ręką — po polsku i po angielsku.</p>
+                <p class="i18n-en">Progress, notes and badges are stored locally. The reference, cheat sheet and compiler error codes are always at hand — in Polish and English.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gpu-panel">
+          <header><span class="dot"></span><span data-pl="Rust · pierwsze 15 minut" data-en="Rust · first 15 minutes">Rust · pierwsze 15 minut</span></header>
+          <div class="gp-body">
+            <div class="gpu-stage"><b>01</b><strong>rustup</strong><em data-pl="instalacja toolchainu" data-en="toolchain install">instalacja toolchainu</em></div>
+            <div class="gpu-stage"><b>02</b><strong>cargo new hello</strong><em data-pl="nowy projekt" data-en="new project">nowy projekt</em></div>
+            <div class="gpu-stage"><b>03</b><strong>cargo check</strong><em data-pl="typy i błędy" data-en="types and errors">typy i błędy</em></div>
+            <div class="gpu-stage"><b>04</b><strong>własność</strong><em data-pl="move · &amp; · &amp;mut" data-en="move · &amp; · &amp;mut">move · &amp; · &amp;mut</em></div>
+            <div class="gpu-stage"><b>05</b><strong>Result + ?</strong><em data-pl="obsługa błędów" data-en="error handling">obsługa błędów</em></div>
+            <div class="gpu-stage"><b>06</b><strong>cargo run</strong><em data-pl="działa" data-en="it runs">działa</em></div>
+          </div>
+          <div class="pipeline-note">
+            <span data-pl="Edytujesz w IDE" data-en="Edit in your IDE">Edytujesz w IDE</span>
+            <span data-pl="Kompilujesz lokalnie" data-en="Compile locally">Kompilujesz lokalnie</span>
+            <span data-pl="Uczysz się z błędów" data-en="Learn from errors">Uczysz się z błędów</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ninja" style="padding-top:0">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0" data-pl="Ścieżka 02" data-en="Path 02">Ścieżka 02</div>
+          <h2 class="i18n-pl">Poziom ninja.<br>Od <em>własności</em> do produkcji.</h2>
+          <h2 class="i18n-en">Ninja level.<br>From <em>ownership</em> to production.</h2>
+          <p class="i18n-pl">Generyki i traity, własne typy błędów, <code>Box</code>, <code>Rc</code>, <code>RefCell</code>, cykl życia, wątki i <code>Send</code>/<code>Sync</code>, async z Tokio, makra, <code>unsafe</code> i FFI, a na końcu projektowanie API, testy, profilowanie i ekosystem.</p>
+          <p class="i18n-en">Generics and traits, custom error types, <code>Box</code>, <code>Rc</code>, <code>RefCell</code>, lifetimes, threads and <code>Send</code>/<code>Sync</code>, async with Tokio, macros, <code>unsafe</code> and FFI, and finally API design, testing, profiling and the ecosystem.</p>
+          <div class="lookdev-tags">
+            <span>generics</span>
+            <span>traits</span>
+            <span>Box · Rc · Arc</span>
+            <span>async/await</span>
+            <span>Tokio</span>
+            <span>macros</span>
+            <span>unsafe · FFI</span>
+            <span>criterion</span>
+          </div>
+          <a href="platform.html#/path/ninja" class="btn btn--primary">
+            <span data-pl="Wejdź w ścieżkę ninja" data-en="Enter the ninja path">Wejdź w ścieżkę ninja</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="fNinjaBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff8f2"/>
+                <stop offset="0.55" stop-color="#f9efe6"/>
+                <stop offset="1" stop-color="#f0e4d8"/>
+              </linearGradient>
+              <radialGradient id="fNinjaWarm" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f97316" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="fNinjaTeal" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#0d9488" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#0d9488" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="620" fill="url(#fNinjaBg)"/>
+            <circle cx="210" cy="200" r="220" fill="url(#fNinjaWarm)"/>
+            <circle cx="480" cy="420" r="230" fill="url(#fNinjaTeal)"/>
+
+            <!-- terminal -->
+            <rect x="70" y="96" width="500" height="330" rx="16" fill="#1c1917"/>
+            <rect x="70" y="96" width="500" height="36" rx="16" fill="#292524"/>
+            <rect x="70" y="118" width="500" height="14" fill="#292524"/>
+            <circle cx="94" cy="114" r="5" fill="#f87171"/>
+            <circle cx="112" cy="114" r="5" fill="#fbbf24"/>
+            <circle cx="130" cy="114" r="5" fill="#34d399"/>
+            <text x="160" y="118" font-family="JetBrains Mono, monospace" font-size="10" fill="#a8a29e">ninja — cargo run --release</text>
+            <g font-family="JetBrains Mono, monospace" font-size="12.5">
+              <text x="96" y="166" fill="#fdba74">$ cargo run --release</text>
+              <text x="96" y="190" fill="#a8a29e">   Compiling ferris_engine v0.1.0</text>
+              <text x="96" y="212" fill="#a8a29e">    Finished `release` profile [optimized]</text>
+              <text x="96" y="234" fill="#a8a29e">     Running `target/release/ferris_engine`</text>
+              <text x="96" y="270" fill="#5eead4">✓ 0 unsafe blocks outside the ffi module</text>
+              <text x="96" y="294" fill="#5eead4">✓ clippy: no warnings</text>
+              <text x="96" y="318" fill="#fde68a">→ 4 workers · 12_480 tasks · 38 ms</text>
+              <text x="96" y="342" fill="#fde68a">→ peak RSS 14.2 MB · 0 leaks</text>
+              <text x="96" y="378" fill="#f5f5f4">{"status":"ok","ninja":true}</text>
+              <text x="96" y="404" fill="#fdba74">$ <tspan fill="#f5f5f4">_</tspan></text>
+            </g>
+
+            <!-- plakietki -->
+            <g font-family="JetBrains Mono, monospace" font-size="10">
+              <rect x="86" y="460" width="132" height="58" rx="10" fill="rgba(255,255,255,.86)" stroke="#e3d6c9"/>
+              <text x="102" y="482" fill="#8a7f75">GENERICS</text>
+              <text x="102" y="500" fill="#c2410c">zero-cost</text>
+
+              <rect x="234" y="460" width="132" height="58" rx="10" fill="rgba(255,255,255,.86)" stroke="#e3d6c9"/>
+              <text x="250" y="482" fill="#8a7f75">ASYNC</text>
+              <text x="250" y="500" fill="#0f766e">Send + 'static</text>
+
+              <rect x="382" y="460" width="172" height="58" rx="10" fill="rgba(255,255,255,.86)" stroke="#e3d6c9"/>
+              <text x="398" y="482" fill="#8a7f75">UNSAFE</text>
+              <text x="398" y="500" fill="#c2410c">minimal · documented</text>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#8a7f75">
+              <text x="88" y="552">cargo clippy --all-targets -- -D warnings</text>
+              <text x="88" y="568">cargo bench · criterion 0.5 · -O3</text>
+              <text x="88" y="584">cargo test --all-features</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="i18n-pl">Zanim <em>zaczniemy.</em></h2>
+          <h2 class="i18n-en">Before we <em>start.</em></h2>
+          <p class="i18n-pl">Najczęstsze pytania osób, które zaczynają od zera i chcą nauczyć się Rusta porządnie, a nie tylko przepisać przykład z internetu.</p>
+          <p class="i18n-en">The questions people ask when they start from zero and want to learn Rust properly instead of copying examples from the internet.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary><span data-pl="Czy kurs jest dla zupełnie początkujących?" data-en="Is this course for complete beginners?">Czy kurs jest dla zupełnie początkujących?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Tak. Nie zakładamy doświadczenia w Rust ani w językach systemowych. Zakładamy tylko, że swobodnie poruszasz się w terminalu na poziomie otwierania folderów i uruchamiania poleceń. Pierwszy kurs tłumaczy, czym różni się kompilator od cargo, które IDE wybrać i jak zainstalować toolchain krok po kroku. Pewna znajomość programowania w dowolnym języku (np. zmienne, pętle, funkcje) bardzo pomaga — jeśli jej nie masz, pierwsze lekcje i tak poprowadzą Cię za rękę.</p>
+            <p class="i18n-en">Yes. We assume no Rust or systems programming experience. We only assume you can use a terminal well enough to change folders and run commands. The first course explains how a compiler differs from cargo, which IDE to choose and how to install the toolchain step by step. Some programming experience in any language (variables, loops, functions) helps a lot — and if you have none, the first lessons still walk you through by hand.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Czy platforma kompiluje i uruchamia mój kod?" data-en="Does the platform compile and run my code?">Czy platforma kompiluje i uruchamia mój kod?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Nie i to celowe. Nie ma tu kompilatora, playgroundu ani testów w przeglądarce. Kod z lekcji przenosisz do własnego projektu cargo, uruchamiasz w swoim terminalu i debugujesz we własnym IDE. Platforma daje teorię, fragmenty kodu, ćwiczenia, kompendium, ściągawkę i notatki.</p>
+            <p class="i18n-en">No, deliberately. There is no compiler, playground or in-browser testing here. Move code from the lessons into your own cargo project, run it in your terminal and debug it in your own IDE. The platform gives theory, snippets, exercises, a reference, a cheat sheet and notes.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Co muszę zainstalować, żeby zacząć?" data-en="What do I need to install to start?">Co muszę zainstalować, żeby zacząć?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Trzy rzeczy: <strong>rustup</strong> (instaluje kompilator <code>rustc</code>, <code>cargo</code>, <code>rustfmt</code>, <code>clippy</code> i <code>rust-analyzer</code>), <strong>linker</strong> (na Windowsie Visual Studio Build Tools z obciążeniem C++, na macOS Xcode Command Line Tools, na Linuksie kompilator C i nagłówki) oraz <strong>edytor</strong> — najprościej VS Code z rozszerzeniem rust-analyzer. Dokładne kroki znajdziesz w pierwszym kursie.</p>
+            <p class="i18n-en">Three things: <strong>rustup</strong> (installs the <code>rustc</code> compiler, <code>cargo</code>, <code>rustfmt</code>, <code>clippy</code> and <code>rust-analyzer</code>), a <strong>linker</strong> (Visual Studio Build Tools with the C++ workload on Windows, Xcode Command Line Tools on macOS, a C compiler and headers on Linux) and an <strong>editor</strong> — VS Code with the rust-analyzer extension is the simplest choice. The first course has the exact steps.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Ile czasu zajmie cała ścieżka?" data-en="How long does the whole path take?">Ile czasu zajmie cała ścieżka?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Łącznie około 49 godzin materiału i drugie tyle praktyki we własnych projektach. W tempie jednej lekcji dziennie solidne podstawy zajmą około dwóch miesięcy, a poziom ninja — kolejne trzy–cztery. Tempo zależy od Ciebie; platforma pamięta postęp i podpowiada następny krok.</p>
+            <p class="i18n-en">About 49 hours of material in total and as much again in your own projects. At one lesson a day, solid foundations take around two months and ninja level another three to four. Pace is up to you; the platform remembers progress and suggests the next step.</p>
+          </details>
+          <details>
+            <summary><span data-pl="Czy jest wersja angielska?" data-en="Is there an English version?">Czy jest wersja angielska?</span> <span class="plus"></span></summary>
+            <p class="i18n-pl">Tak. Każda lekcja, kompendium, ściągawka i interfejs są w pełni dwujęzyczne. Przełącznik <strong>PL / EN</strong> znajdziesz w prawym górnym rogu — zarówno na stronie głównej, jak i w platformie. Postęp i notatki są wspólne dla obu wersji językowych.</p>
+            <p class="i18n-en">Yes. Every lesson, reference entry, cheat sheet and interface element is fully bilingual. The <strong>PL / EN</strong> switch sits in the top-right corner — both on the landing page and inside the platform. Progress and notes are shared between both languages.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 class="i18n-pl">Otwórz terminal.<br>I <em>napisz pierwszy program.</em></h2>
+          <h2 class="i18n-en">Open a terminal.<br>And <em>write your first program.</em></h2>
+          <p class="i18n-pl">Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz powtórzyć w dowolnym momencie.</p>
+          <p class="i18n-en">No sign-up, no credit card. Progress is saved in your browser and you can revisit any lesson at any time.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/course/start" class="btn btn--primary">
+            <span data-pl="Zacznij od instalacji" data-en="Start with the setup">Zacznij od instalacji</span>
+            <span data-icon="arrowRight"></span>
+          </a>
+          <a href="#sciezki" class="btn btn--ghost" data-pl="Najpierw program" data-en="See the program first">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark logo-mark--ferro" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>FERRO<small data-pl="akademia Rusta" data-en="Rust academy">akademia Rusta</small></span>
+          </a>
+          <p class="i18n-pl">Niezbędnik dla osób, które chcą nauczyć się Rusta od podstaw do poziomu ninja. Teoria, kod, kompendium i ćwiczenia — kod uruchamiasz we własnym edytorze.</p>
+          <p class="i18n-en">A companion for people who want to learn Rust from scratch to ninja level. Theory, code, a reference and exercises — and you run the code in your own editor.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3 data-pl="Platforma" data-en="Platform">Platforma</h3>
+            <a href="platform.html#/dashboard" data-pl="Panel nauki" data-en="Dashboard">Panel nauki</a>
+            <a href="platform.html#/courses" data-pl="Katalog kursów" data-en="Course catalog">Katalog kursów</a>
+            <a href="platform.html#/reference" data-pl="Kompendium Rusta" data-en="Rust reference">Kompendium Rusta</a>
+            <a href="platform.html#/cheatsheet" data-pl="Ściągawka" data-en="Cheat sheet">Ściągawka</a>
+            <a href="platform.html#/badges" data-pl="Odznaki" data-en="Badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h3 data-pl="Ścieżki" data-en="Paths">Ścieżki</h3>
+            <a href="platform.html#/path/core" data-pl="Rust — fundamenty" data-en="Rust — foundations">Rust — fundamenty</a>
+            <a href="platform.html#/path/ninja" data-pl="Rust — poziom ninja" data-en="Rust — ninja level">Rust — poziom ninja</a>
+            <a href="platform.html#/course/start" data-pl="Start: narzędzia i pierwszy program" data-en="Start: tools and first program">Start: narzędzia i pierwszy program</a>
+            <a href="platform.html#/course/wlasnosc" data-pl="Własność i pożyczanie" data-en="Ownership and borrowing">Własność i pożyczanie</a>
+          </div>
+          <div class="footer-col">
+            <h3 data-pl="Informacje" data-en="Information">Informacje</h3>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda" data-pl="Metoda" data-en="Method">Metoda</a>
+            <a href="README.md" data-pl="Dokumentacja" data-en="Documentation">Dokumentacja</a>
+            <a href="platform.html#/dashboard" data-pl="Zacznij naukę" data-en="Start learning">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 FERRO · akademia Rusta</div>
+        <div class="made"><span></span> <span data-pl="Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce" data-en="Demo version — progress is stored locally in your browser">Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ref.js"></script>
+  <script src="assets/js/courses-01-start.js"></script>
+  <script src="assets/js/courses-02-skladnia.js"></script>
+  <script src="assets/js/courses-03-wlasnosc.js"></script>
+  <script src="assets/js/courses-04-struktury.js"></script>
+  <script src="assets/js/courses-05-kolekcje.js"></script>
+  <script src="assets/js/courses-06-abstrakcja.js"></script>
+  <script src="assets/js/courses-07-pamiec.js"></script>
+  <script src="assets/js/courses-08-wspolbieznosc.js"></script>
+  <script src="assets/js/courses-09-meta.js"></script>
+  <script src="assets/js/courses-10-ninja.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
